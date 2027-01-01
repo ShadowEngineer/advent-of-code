@@ -13,7 +13,7 @@ struct Args {
     part: DayPart,
 }
 
-#[derive(ValueEnum, Clone, Debug)]
+#[derive(ValueEnum, Clone, Debug, PartialEq)]
 enum DayPart {
     One,
     Two,
@@ -25,12 +25,22 @@ fn main() {
     match args.year {
         2026 => match args.day {
             1 => {
-                let input_file_path = "./events/2026/day-1/input.txt";
-                let input = fs::read_to_string(input_file_path).unwrap();
+                let input = get_input(args.year, args.day);
                 y2026::day1::solve(input);
+            }
+            2 => {
+                let input = get_input(args.year, args.day);
+                if args.part == DayPart::All || args.part == DayPart::One {
+                    y2026::day2::solve_part_1(input.clone());
+                }
             }
             _ => panic!("I've not done day {}", args.day),
         },
         _ => panic!("I've only done this in 2026."),
     }
+}
+
+fn get_input(year: u16, day: u8) -> String {
+    fs::read_to_string(format!("./events/{year}/day-{day}/input.txt"))
+        .expect(format!("No input for y{year}/d{day}").as_str())
 }
