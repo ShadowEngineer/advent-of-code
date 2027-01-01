@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 /// Solving day 2 of 2026 AOC: https://adventofcode.com/2026/day/2
 /// Specifically, part one.
 pub fn solve_part_1(input: String) {
@@ -52,4 +54,32 @@ impl WaypointTracker {
 
         self.current_state = next_state;
     }
+}
+
+/// Solving day 2 of 2026 AOC: https://adventofcode.com/2026/day/2
+/// Specifically, part two.
+/// the longest-distance instructions are the ones with all occurrences of roygbv repeated
+/// in the order: rvbgyo.
+/// Example:
+/// groovyyoyo      (original)
+/// 3316426515 = 36 (original distance)
+/// rvgyyyoooo      (rearranged)
+/// 6545665666 = 55 (optimised distance)
+pub fn solve_part_2(input: String) {
+    let mut histogram = HashMap::new();
+    for waypoint in "roygbv".chars() {
+        histogram.insert(waypoint, 0);
+    }
+
+    for char in input.trim().chars() {
+        histogram.entry(char).and_modify(|e| *e += 1);
+    }
+
+    let mut rearranged_input = String::with_capacity(input.chars().count());
+    for waypoint in "rvbgyo".chars() {
+        let occurrences = *histogram.get(&waypoint).unwrap();
+        rearranged_input.push_str(waypoint.to_string().repeat(occurrences).as_str());
+    }
+
+    solve_part_1(rearranged_input);
 }

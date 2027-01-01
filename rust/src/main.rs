@@ -33,6 +33,9 @@ fn main() {
                 if args.part == DayPart::All || args.part == DayPart::One {
                     y2026::day2::solve_part_1(input.clone());
                 }
+                if args.part == DayPart::All || args.part == DayPart::Two {
+                    y2026::day2::solve_part_2(input);
+                }
             }
             _ => panic!("I've not done day {}", args.day),
         },
